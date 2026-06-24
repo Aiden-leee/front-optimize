@@ -1,0 +1,41 @@
+{
+  "name": "commerce-admin-perf",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "커머스 어드민 대시보드 프론트엔드 성능 개선 케이스 스터디 (Before → After)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:analyze": "ANALYZE=true tsc -b && ANALYZE=true vite build",
+    "preview": "vite preview --port 4173",
+    "lint": "eslint .",
+    "measure": "node scripts/measure.mjs",
+    "bench": "node scripts/bench.mjs",
+    "lh:legacy": "lighthouse http://localhost:4173/legacy --preset=desktop --output=json --output=html --output-path=./reports/lh-legacy --chrome-flags=\"--headless\" --only-categories=performance",
+    "lh:optimized": "lighthouse http://localhost:4173/optimized --preset=desktop --output=json --output=html --output-path=./reports/lh-optimized --chrome-flags=\"--headless\" --only-categories=performance"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.12",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.4",
+    "recharts": "^3.2.1",
+    "web-vitals": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "rollup-plugin-visualizer": "^6.0.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.1.12"
+  }
+}
